@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVault — Deep Canopy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-canopy">
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#top" class="brand" aria-label="GameVault Ana Sayfa">
+        <span class="brand-mark"></span>
+        <span class="brand-text">GameVault</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Ana Menü">
+        <button id="tabCatalogBtn" class="nav-tab active" type="button">Katalog</button>
+        <button id="tabMyListBtn" class="nav-tab" type="button">
+          Kişisel Listem <span id="myListCount" class="count-pill">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <span id="userBadge" class="user-badge hidden"></span>
+      <button id="openLoginBtn" class="btn-emerald" type="button">Giriş Yap</button>
+      <button id="logoutBtn" class="btn-ghost hidden" type="button">Çıkış</button>
+    </div>
+  </header>
+
+  <!-- Soft Blurred Ambient Banner -->
+  <section id="top" class="ambient-banner" aria-hidden="false">
+    <div class="banner-glow"></div>
+    <div class="banner-content">
+      <h1>Katalog ve Kişisel Kütüphane</h1>
+      <p>Oyun, dizi ve filmleri keşfet; puanla, not al ve kendi listenizi yönet.</p>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <div id="messageBox" class="alert-box hidden" role="alert"></div>
+
+    <!-- Catalog View -->
+    <section id="catalogSection" class="view-section">
+      <div class="controls-bar">
+        <div id="typeFilters" class="filter-group" role="group" aria-label="Tür Filtresi">
+          <button class="filter-chip active" data-type="" type="button">Tümü</button>
+          <button class="filter-chip" data-type="Oyun" type="button">Oyun</button>
+          <button class="filter-chip" data-type="Dizi" type="button">Dizi</button>
+          <button class="filter-chip" data-type="Film" type="button">Film</button>
+        </div>
+
+        <div class="search-box">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Oyun, dizi veya tür ara..."
+            aria-label="Oyun, dizi veya tür ara"
+          />
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <!-- Personal List View -->
+    <section id="myListSection" class="view-section hidden">
+      <div id="statsBar" class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Toplam Kayıt</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Bitirilen</span>
+          <strong id="statCompleted" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Ortalama Puan</span>
+          <strong id="statAvg" class="stat-value">-</strong>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div id="statusFilters" class="filter-group" role="group" aria-label="Durum Filtresi">
+          <button class="filter-chip active" data-status="" type="button">Tümü</button>
+          <button class="filter-chip" data-status="oynuyor" type="button">oynuyor</button>
+          <button class="filter-chip" data-status="bitirdi" type="button">bitirdi</button>
+          <button class="filter-chip" data-status="istek" type="button">istek</button>
+        </div>
+      </div>
+
+      <div id="myListGrid" class="mylist-stack"></div>
+    </section>
+  </main>
+
+  <!-- Blurred Backdrop Modal: Auth + Guest Gate for Kişisel Listem -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button id="closeModalXBtn" class="modal-close-x" type="button" aria-label="Kapat">✕</button>
+
+      <!-- Gate shown when clicking Kişisel Listem while logged out -->
+      <div id="authGateNotice" class="gate-notice hidden">
+        <p id="gateNoticeText">
+          Kişisel listenizi görüntülemek veya eklemek için önce giriş yapmalısınız.
+        </p>
+        <div class="gate-actions">
+          <button id="gateLoginBtn" class="btn-emerald" type="button">Giriş Yap</button>
+          <button id="gateCancelBtn" class="btn-ghost" type="button">İptal / Kapat</button>
+        </div>
+      </div>
+
+      <div id="authFormsWrapper">
+        <div class="modal-header">
+          <h2 id="authModalTitle">Hesap Erişimi</h2>
+          <div class="auth-switcher">
+            <button id="showLoginTab" class="switch-btn active" type="button">Giriş Yap</button>
+            <button id="showRegisterTab" class="switch-btn" type="button">Kayıt Ol</button>
+          </div>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">E-posta</label>
+          <input id="loginEmail" type="email" placeholder="ornek@okul.com" required />
+
+          <label for="loginPassword">Şifre</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-emerald">Giriş Yap</button>
+            <button type="button" id="cancelLoginBtn" class="btn-ghost">İptal</button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label for="regUsername">Kullanıcı Adı</label>
+          <input id="regUsername" type="text" placeholder="kullanici_11atp" required />
+
+          <label for="regEmail">E-posta</label>
+          <input id="regEmail" type="email" placeholder="ornek@okul.com" required />
+
+          <label for="regPassword">Şifre</label>
+          <input id="regPassword" type="password" placeholder="En az 6 karakter" required />
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-emerald">Kayıt Ol</button>
+            <button type="button" id="cancelRegisterBtn" class="btn-ghost">İptal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
