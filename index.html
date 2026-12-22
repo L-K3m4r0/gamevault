@@ -5,7 +5,7 @@
 <head>
   <!-- Açıklama: UTF-8 karakter kodlaması Türkçe ve Arapça karakterlerin bozulmadan görünmesini sağlar. -->
   <meta charset="UTF-8" />
-  <!-- Açıklama: Görünüm alanı (viewport) ayarı mobil ve masaüstü ekranlarda sayfanın düzgün ölçeklenmesi için eklendi. -->
+  <!-- Açıklama: Görünüm alanı ayarı mobil ve masaüstü ekranlarda sayfanın düzgün ölçeklenmesi için eklendi. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Açıklama: Tarayıcı sekmesinde görünecek uygulama başlığıdır. -->
   <title>GameVault — Deep Canopy</title>
@@ -36,8 +36,14 @@
     <!-- Açıklama: API durum mesajları ve ağ uyarıları için erişilebilir ortak bildirim kutusu. -->
     <div id="messageBox" class="message-box" role="status" aria-live="polite" hidden></div>
 
-    <!-- Açıklama: Katalog bölümü; tür filtreleri, canlı arama ve kart ızgarasını içerir. -->
+    <!-- Açıklama: Katalog bölümü; büyük başlık şeridi, tür filtreleri, arama ve kart ızgarasını içerir. -->
     <section id="catalogSection">
+      <!-- Açıklama (Nedir / Ne yapar / Neden): Katalog üstünde büyük başlık şeridi sunar; görseldeki sayfa yapısını korumak için eklendi. -->
+      <div class="hero-banner">
+        <h1>Katalog ve Kişisel Kütüphane</h1>
+        <p>Oyun, dizi ve filmleri keşfet; puanla, not al ve kendi listenizi yönet.</p>
+      </div>
+
       <div class="filters">
         <button class="chip active" data-type="Tümü" type="button">Tümü</button>
         <button class="chip" data-type="Oyun" type="button">Oyun</button>
@@ -102,13 +108,13 @@
     </div>
   </div>
 
-  <!-- Açıklama: 409 çakışma uyarısı ve çıkış onayı için yeniden kullanılabilir modal penceresi. -->
+  <!-- Açıklama: Giriş uyarısı, 409 çakışma uyarısı ve çıkış onayı için yeniden kullanılabilir modal penceresi. -->
   <div id="appModal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h3 id="modalTitle">Bilgilendirme</h3>
       <p id="modalBody"></p>
       <div class="modal-actions">
-        <button id="modalSecondaryBtn" class="btn" type="button">İptal / Kapat</button>
+        <button id="modalSecondaryBtn" class="btn" type="button">İptal</button>
         <button id="modalPrimaryBtn" class="btn primary" type="button">Tamam</button>
       </div>
     </div>
