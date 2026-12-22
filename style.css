@@ -1,617 +1,398 @@
+/* Açıklama (Nedir / Ne yapar / Neden): CSS değişkenleri (tokens) tanımlanır; renk ve gölge değerlerini tek yerde toplayarak Deep Canopy temasını tutarlı tutmak için kullandık. */
 :root {
-  --bg-canopy: #0B110F;
-  --bg-elevated: #101815;
-  --surface-card: #131D1A;
-  --surface-soft: #182521;
-  --border-subtle: rgba(167, 214, 194, 0.14);
-  --border-strong: rgba(52, 211, 153, 0.35);
-
-  --text-primary: #E7F1EC;
-  --text-secondary: #9FB3AA;
-  --text-muted: #6E8279;
-
-  --emerald: #34D399;
-  --emerald-deep: #10B981;
-  --emerald-ink: #062117;
-  --copper: #D49B6A;
-  --copper-soft: rgba(212, 155, 106, 0.16);
-  --danger: #E06C75;
-  --danger-soft: rgba(224, 108, 117, 0.15);
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --bg: #071310;
+  --panel: #0d211c;
+  --panel-2: #122d26;
+  --border: rgba(110, 231, 183, 0.16);
+  --text: #ecfdf5;
+  --muted: #9ab8ad;
+  --accent: #10b981;
+  --accent-2: #34d399;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
 }
 
-*,
-*::before,
-*::after {
+/* Açıklama (Nedir / Ne yapar / Neden): Evrensel kutu modeli sıfırlaması; padding ve border değerlerinin genişliği bozmasını engellemek için eklendi. */
+* {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body.theme-canopy {
+/* Açıklama (Ne yapar / Neden): Sayfanın temel arka planını, yazı tipini ve taşma davranışını ayarlar; okunabilir ve koyu bir arayüz sunar. */
+html,
+body {
   margin: 0;
-  min-height: 100vh;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-primary);
-  background:
-    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(52, 211, 153, 0.12), transparent 65%),
-    radial-gradient(circle at 88% 18%, rgba(212, 155, 106, 0.08), transparent 45%),
-    var(--bg-canopy);
-  -webkit-font-smoothing: antialiased;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #0f2922 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.hidden {
+/* Açıklama (Ne yapar): Gizli işaretlenen HTML elemanlarını ve modalları kesin olarak gizler. */
+[hidden] {
   display: none !important;
 }
 
-/* Navbar */
-.navbar {
+/* Açıklama (Nedir / Ne yapar): Üst menü çubuğudur; sekme düğmelerini, kullanıcı rozetini ve çıkış düğmesini yapışkan (sticky) biçimde hizalar. */
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 14px 28px;
-  background: rgba(11, 17, 15, 0.82);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(7, 19, 16, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
 }
 
-.nav-left,
-.nav-right,
-.nav-tabs {
+/* Açıklama (Ne yapar): Marka logosu ve nokta göstergesini yatay hizalar. */
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-primary);
-  text-decoration: none;
   font-weight: 700;
   font-size: 1.15rem;
-  letter-spacing: 0.2px;
-  margin-right: 8px;
+  letter-spacing: 0.3px;
 }
 
-.brand-mark {
-  width: 12px;
-  height: 12px;
+/* Açıklama (Ne yapar / Neden): Marka yanında canlı durum hissi veren vurgu noktasıdır. */
+.dot {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
 }
 
-.nav-tab {
+/* Açıklama (Ne yapar): Üst menüdeki gezinme ve oturum düğmelerini düzenler. */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Açıklama (Nedir / Ne yapar): Ana içerik kapsayıcısı; kartları ve filtreleri ortalayarak geniş ekranlarda taşmayı önler. */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Açıklama (Ne yapar): Liste sekmesindeki ortalama puan ve durum filtrelerini tek satırda dengeler. */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+/* Açıklama (Ne yapar): Tür/durum etiketleri ve arama çubuğunu esnek ızgara düzeninde toplar. */
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+/* Açıklama (Ne yapar): Arama, metin, e-posta, şifre ve seçim kutularına ortak koyu tema görünümü verir. */
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Açıklama (Neden kullandık): Klavye ve fare odağında net bir sınır vererek erişilebilirliği artırır. */
+input:focus,
+select:focus,
+button:focus-visible {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+}
+
+/* Açıklama (Ne yapar): Katalog aramasının kalan alanı doldurmasını sağlar. */
+#searchInput {
+  flex: 1 1 220px;
+}
+
+/* Açıklama (Nedir / Ne yapar): Ortak düğme stili; tıklanabilirlik ve geçiş animasyonları sağlar. */
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.nav-tab:hover {
-  color: var(--text-primary);
-  background: var(--surface-soft);
-}
-
-.nav-tab.active {
-  background: rgba(52, 211, 153, 0.14);
-  color: var(--emerald);
-  border-color: var(--border-strong);
-  font-weight: 600;
-}
-
-.count-pill {
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  background: var(--copper-soft);
-  color: var(--copper);
-  font-weight: 700;
-}
-
-.user-badge {
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  color: var(--copper);
-  background: var(--copper-soft);
-  border: 1px solid rgba(212, 155, 106, 0.28);
-}
-
-/* Buttons */
-.btn-emerald,
-.btn-ghost,
-.btn-danger,
-.switch-btn {
-  border-radius: var(--radius-sm);
-  padding: 9px 16px;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-emerald:active,
-.btn-ghost:active,
-.btn-danger:active {
+.btn:hover {
+  border-color: rgba(110, 231, 183, 0.42);
+}
+
+.btn:active {
   transform: scale(0.98);
 }
 
-.btn-emerald {
-  background: var(--emerald);
-  color: var(--emerald-ink);
+.btn.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--accent-2);
+  color: var(--accent-2);
 }
 
-.btn-emerald:hover {
-  background: var(--emerald-deep);
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04130d;
 }
 
-.btn-ghost {
-  background: var(--surface-soft);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
+.btn.primary:hover {
+  background: var(--accent-2);
 }
 
-.btn-ghost:hover {
-  border-color: var(--border-strong);
+.btn.danger {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fecaca;
 }
 
-.btn-danger {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: rgba(224, 108, 117, 0.35);
+.btn.in-list {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: var(--accent-2);
 }
 
-.btn-danger:hover {
-  background: rgba(224, 108, 117, 0.25);
-}
-
-/* Ambient Soft-Blur Banner */
-.ambient-banner {
-  position: relative;
-  overflow: hidden;
-  padding: 46px 28px 36px;
-  border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, rgba(19, 29, 26, 0.72) 0%, rgba(11, 17, 15, 0.96) 100%);
-}
-
-.banner-glow {
-  position: absolute;
-  inset: -40% 10% auto;
-  height: 260px;
-  background:
-    radial-gradient(circle at 25% 45%, rgba(52, 211, 153, 0.22), transparent 55%),
-    radial-gradient(circle at 75% 40%, rgba(212, 155, 106, 0.18), transparent 55%);
-  filter: blur(42px);
-  pointer-events: none;
-}
-
-.banner-content {
-  position: relative;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.banner-kicker {
-  display: inline-block;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--copper);
-  margin-bottom: 8px;
-}
-
-.ambient-banner h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.ambient-banner p {
-  margin: 0;
-  max-width: 62ch;
-  color: var(--text-secondary);
-}
-
-/* Main Container */
-.container {
-  max-width: 1240px;
-  margin: 28px auto 0;
-  padding: 0 24px 64px;
-}
-
-.alert-box {
-  margin-bottom: 20px;
-  padding: 13px 16px;
-  border-radius: var(--radius-md);
-  background: var(--danger-soft);
-  border: 1px solid rgba(224, 108, 117, 0.4);
-  color: #f6b8bd;
-}
-
-/* Controls & Filters */
-.controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter-chip {
-  padding: 8px 16px;
+/* Açıklama (Ne yapar): Filtre çiplerinin görünümünü ve aktif durumunu belirler. */
+.chip {
+  padding: 7px 13px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.filter-chip:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04130d;
 }
 
-.filter-chip.active {
-  background: rgba(52, 211, 153, 0.16);
-  color: var(--emerald);
-  border-color: var(--emerald);
+/* Açıklama (Ne yapar): Kişisel listedeki öğe sayısını gösteren rozet. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 0.78rem;
+}
+
+/* Açıklama (Ne yapar): Giriş yapan kullanıcının @kullanici adını vurgulayan rozet. */
+.user-badge {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--accent-2);
+  font-size: 0.86rem;
   font-weight: 600;
 }
 
-.search-box input {
-  width: min(320px, 100vw - 48px);
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
-  color: var(--text-primary);
-  font-size: 0.92rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+/* Açıklama (Ne yapar / Neden): Başarı ve hata bildirimlerini renk kodlarıyla ayırarak kullanıcıya net geri bildirim verir. */
+.message-box {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
 }
 
-.search-box input::placeholder {
-  color: var(--text-muted);
+.message-box.success {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
 }
 
-.search-box input:focus {
-  border-color: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+.message-box.error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
 }
 
-/* Catalog Grid */
-.catalog-grid {
+/* Açıklama (Ne yapar): Katalog ve kişisel liste kartlarını duyarlı (responsive) ızgarada sıralar. */
+.grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
 }
 
-@media (max-width: 1080px) {
-  .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 620px) {
-  .catalog-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Açıklama (Ne yapar): Tekil oyun/dizi/film veya liste kartı tasarımı. */
 .card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
-.card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.32);
-}
-
-.card-meta {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  letter-spacing: 0.02em;
-}
-
-.card-title {
+.card h3 {
   margin: 0;
   font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--text-primary);
 }
 
-.card-genre {
-  font-size: 0.86rem;
-  color: var(--copper);
-  font-weight: 600;
-}
-
-.card-desc {
+.card p {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  flex: 1;
 }
 
-.card-btn {
-  margin-top: auto;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(52, 211, 153, 0.32);
-  background: rgba(52, 211, 153, 0.14);
-  color: var(--emerald);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+.meta,
+.genre {
+  font-size: 0.82rem;
+  color: var(--accent-2);
 }
 
-.card-btn:hover {
-  background: var(--emerald);
-  color: var(--emerald-ink);
-}
-
-.card-btn.in-list {
-  background: var(--copper-soft);
-  border-color: rgba(212, 155, 106, 0.45);
-  color: var(--copper);
-}
-
-/* Stats & Personal List */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-@media (max-width: 680px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.stat-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-}
-
-.stat-label {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.stat-value {
-  font-size: 1.35rem;
-  color: var(--emerald);
-}
-
-.mylist-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.list-item {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(3, minmax(110px, 1fr)) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-}
-
-@media (max-width: 900px) {
-  .list-item {
-    grid-template-columns: 1fr;
-  }
-}
-
-.list-item input,
-.list-item select {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-soft);
-  color: var(--text-primary);
-}
-
-.list-actions {
+.card-actions {
   display: flex;
   gap: 8px;
+  margin-top: 4px;
 }
 
-/* Blurred Backdrop Modal */
+.card-actions .btn {
+  flex: 1;
+}
+
+/* Açıklama (Nedir / Ne yapar / Neden): Şifre giriş kutusu ve göz simgesini aynı satırda hizalar; kullanıcı şifreyi göster/gizle düğmesini rahatça görebilsin diye eklendi. */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-inline-end: 44px;
+}
+
+.eye-btn {
+  position: absolute;
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.eye-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Açıklama (Ne yapar): Hesap Erişimi ve 409/Çıkış modallarının arka plan karartması. */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: rgba(6, 11, 9, 0.68);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
 }
 
+/* Açıklama (Ne yapar): Modal içindeki kartın genişliğini ve yerleşimini belirler. */
 .modal-card {
-  position: relative;
   width: 100%;
   max-width: 440px;
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-modal);
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
-.modal-close-x {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-soft);
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.modal-close-x:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-}
-
-.gate-notice {
-  padding: 16px;
-  margin-bottom: 18px;
-  border-radius: var(--radius-md);
-  background: var(--copper-soft);
-  border: 1px solid rgba(212, 155, 106, 0.35);
-}
-
-.gate-notice p {
-  margin: 0 0 14px;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-}
-
-.gate-actions,
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.modal-header h2 {
+.modal-card h3 {
   margin: 0 0 12px;
-  font-size: 1.3rem;
 }
 
-.auth-switcher {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
+.modal-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
-.switch-btn {
-  flex: 1;
-  background: var(--surface-soft);
-  color: var(--text-secondary);
-  border-color: var(--border-subtle);
-}
-
-.switch-btn.active {
-  background: rgba(52, 211, 153, 0.16);
-  color: var(--emerald);
-  border-color: var(--emerald);
-}
-
-.auth-form {
+/* Açıklama (Ne yapar): Form alanları arasında dikey boşluk bırakır. */
+#authForm > div {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
-.auth-form label {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
+#authForm label {
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
-.auth-form input {
-  padding: 11px 13px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-soft);
-  color: var(--text-primary);
-  outline: none;
-}
-
-.auth-form input:focus {
-  border-color: var(--emerald);
-}
-
+/* Açıklama (Ne yapar): Modal altındaki onay ve iptal düğmelerini sağa/eşit hizalar. */
 .modal-actions {
-  margin-top: 8px;
-}
-
-.modal-actions .btn-emerald {
-  flex: 1;
-}
-
-/* Toasts */
-.toast-container {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 200;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
 }
 
-.toast {
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: #15211d;
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card);
-  font-size: 0.9rem;
+/* Açıklama (Ne yapar): Dar ekranlarda üst menü ve özet çubuğunun düzenli kalmasını sağlar. */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .container {
+    padding: 16px;
+  }
 }
